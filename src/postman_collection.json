@@ -1,0 +1,284 @@
+{
+  "info": {
+    "_postman_id": "session5_ex3_api",
+    "name": "Spring Boot Product API - Session5_Ex3",
+    "description": "REST API for managing Products with Spring Boot + JPA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET All Products (Initial - Empty)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Get list of all products (should be empty initially)"
+      },
+      "response": []
+    },
+    {
+      "name": "2. POST Add Product 1 - Laptop",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Laptop Dell\",\n  \"price\": 1500.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Add first product (should return 201 Created with id=1)"
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST Add Product 2 - Mouse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mouse Logitech\",\n  \"price\": 45.50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Add second product (should return 201 Created with id=2)"
+      },
+      "response": []
+    },
+    {
+      "name": "4. GET All Products (with 2 items)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Get list of all products (should have 2 products now)"
+      },
+      "response": []
+    },
+    {
+      "name": "5. GET Product by ID (id=1)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "description": "Get product with id=1 (should return Laptop Dell)"
+      },
+      "response": []
+    },
+    {
+      "name": "6. GET Product by ID (id=2)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "2"
+          ]
+        },
+        "description": "Get product with id=2 (should return Mouse Logitech)"
+      },
+      "response": []
+    },
+    {
+      "name": "7. GET Product - Non-existent ID (id=999)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products",
+            "999"
+          ]
+        },
+        "description": "Get product with non-existent id (should return 404 Not Found)"
+      },
+      "response": []
+    },
+    {
+      "name": "8. POST - Validation Error (Empty Name)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"price\": 100.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "POST with empty name (should return 400 Bad Request with error message)"
+      },
+      "response": []
+    },
+    {
+      "name": "9. POST - Validation Error (Price = 0)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Product\",\n  \"price\": 0\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "POST with price=0 (should return 400 Bad Request with error message)"
+      },
+      "response": []
+    },
+    {
+      "name": "10. POST - Validation Error (Negative Price)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Product\",\n  \"price\": -50.00\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "POST with negative price (should return 400 Bad Request with error message)"
+      },
+      "response": []
+    }
+  ]
+}
+
